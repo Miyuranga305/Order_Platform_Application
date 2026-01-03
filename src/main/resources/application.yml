@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: #jdbc:mysql://localhost:3306/ordersdb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: #mysqldb username
+    password: #mysqldb password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: #rabbitmqusername
+    password: #rabbitmqpassword
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  jwt:
+    secret: #"change-this-to-a-very-long-random-secret-string-change-this-to-a-very-long-random-secret-string"
+    expirationSeconds: 3600
